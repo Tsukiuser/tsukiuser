@@ -1,3 +1,4 @@
+
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
 import { ProjectDetails } from '@/components/project-details';
@@ -38,6 +39,26 @@ export default function Home() {
                   description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi."
                   technologies={['Next.js', 'Firebase Studio', 'Vercel']}
                   liveUrl="https://stepxrevolution.com"
+                />
+              </div>
+            </div>
+
+            <div className="my-24 h-px w-full bg-border"></div>
+
+            <div className="grid md:grid-cols-2 gap-16 items-center">
+              <div>
+                <ProjectDetails
+                  title="Chronopulse"
+                  description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi."
+                  technologies={['Next.js', 'PWA', 'Always On Display']}
+                  liveUrl="https://chronopulse-pi.vercel.app"
+                />
+              </div>
+              <div>
+                <ProjectCard
+                  title="Chronopulse"
+                  image1="/chronopulse1.png"
+                  image2="/chronopulse2.png"
                 />
               </div>
             </div>
