@@ -1,4 +1,5 @@
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
+import { ProjectCard } from '@/components/project-card';
 import { ArrowDown } from 'lucide-react';
 
 export default function Home() {
@@ -19,8 +20,17 @@ export default function Home() {
             <ArrowDown className="h-8 w-8 text-muted-foreground" />
           </div>
         </div>
-        <div id="content" className="min-h-screen bg-background relative">
-          {/* Le contenu futur de votre portfolio ira ici */}
+        <div id="content" className="min-h-screen bg-background relative p-8 md:p-16">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl font-bold mb-12 text-center">Mes Projets</h2>
+            <div className="flex justify-center">
+              <ProjectCard
+                title="StepxRevolution"
+                image1="/stepxrevolution1.png"
+                image2="/stepxrevolution2.png"
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>
