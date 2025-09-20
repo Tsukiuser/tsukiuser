@@ -49,7 +49,7 @@ export default function Home() {
               <div>
                 <ProjectDetails
                   title="Chronopulse"
-                  description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi."
+                  description="ChronoPulse transforme n'importe quel écran en une horloge 'always-on' qui est à la fois une œuvre d'art et un outil fonctionnel. C'est une fusion de design et de technologie, offrant une personnalisation poussée (polices, couleurs, fonds d'écran animés) tout en intégrant des mécanismes intelligents, comme un positionnement dynamique, pour préserver la durée de vie de l'écran. C'est plus qu'une simple horloge ; c'est une expérience visuelle vivante et élégante."
                   technologies={['Next.js', 'PWA', 'Always On Display']}
                   liveUrl="https://chronopulse-pi.vercel.app"
                 />
