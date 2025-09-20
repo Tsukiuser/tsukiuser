@@ -36,7 +36,7 @@ export default function Home() {
                 <ProjectDetails
                   title="StepxRevolution"
                   description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi."
-                  technologies={['Next.js', 'Firebase', 'Stripe']}
+                  technologies={['Next.js', 'Firebase Studio', 'Vercel']}
                   liveUrl="https://stepxrevolution.com"
                 />
               </div>
