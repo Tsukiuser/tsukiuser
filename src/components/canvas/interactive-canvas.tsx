@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 export function InteractiveCanvas() {
   const mountRef = useRef<HTMLDivElement>(null);
+  const mouseRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -12,7 +13,6 @@ export function InteractiveCanvas() {
     const currentMount = mountRef.current;
 
     const scene = new THREE.Scene();
-
     const camera = new THREE.PerspectiveCamera(
       75,
       currentMount.clientWidth / currentMount.clientHeight,
@@ -26,33 +26,60 @@ export function InteractiveCanvas() {
     renderer.setPixelRatio(window.devicePixelRatio);
     currentMount.appendChild(renderer.domElement);
 
-    const geometry = new THREE.BoxGeometry();
-    const material = new THREE.MeshStandardMaterial({
-      color: 0x89b4c0,
-      metalness: 0.5,
-      roughness: 0.5,
-    });
-    const cube = new THREE.Mesh(geometry, material);
-    scene.add(cube);
+    const particleCount = 5000;
+    const positions = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount * 3; i++) {
+      positions[i] = (Math.random() - 0.5) * 10;
+    }
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
-    scene.add(ambientLight);
-    const pointLight = new THREE.PointLight(0xf5f5f5, 1);
-    pointLight.position.set(5, 5, 5);
-    scene.add(pointLight);
+    const particlesGeometry = new THREE.BufferGeometry();
+    particlesGeometry.setAttribute(
+      'position',
+      new THREE.BufferAttribute(positions, 3)
+    );
+
+    const particlesMaterial = new THREE.PointsMaterial({
+      color: 0x89b4c0,
+      size: 0.02,
+      blending: THREE.AdditiveBlending,
+      transparent: true,
+      depthWrite: false,
+    });
+
+    const particleSystem = new THREE.Points(
+      particlesGeometry,
+      particlesMaterial
+    );
+    scene.add(particleSystem);
 
     const clock = new THREE.Clock();
+
+    const handleMouseMove = (event: MouseEvent) => {
+      mouseRef.current.x =
+        (event.clientX / window.innerWidth) * 2 - 1;
+      mouseRef.current.y =
+        -(event.clientY / window.innerHeight) * 2 + 1;
+    };
+    window.addEventListener('mousemove', handleMouseMove);
 
     const animate = () => {
       requestAnimationFrame(animate);
       const elapsedTime = clock.getElapsedTime();
-      cube.rotation.x = elapsedTime * 0.5;
-      cube.rotation.y = elapsedTime * 0.5;
+      
+      particleSystem.rotation.y = elapsedTime * 0.1;
+
+      // Make particles react to mouse
+      const cameraTarget = new THREE.Vector3(mouseRef.current.x * 0.5, mouseRef.current.y * 0.5, 5);
+      camera.position.lerp(cameraTarget, 0.05);
+      camera.lookAt(scene.position);
+
+
       renderer.render(scene, camera);
     };
     animate();
 
     const handleResize = () => {
+      if (!currentMount) return;
       camera.aspect = currentMount.clientWidth / currentMount.clientHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
@@ -61,6 +88,7 @@ export function InteractiveCanvas() {
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('mousemove', handleMouseMove);
       if (currentMount && renderer.domElement) {
         currentMount.removeChild(renderer.domElement);
       }
