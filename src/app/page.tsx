@@ -36,7 +36,7 @@ export default function Home() {
               <div>
                 <ProjectDetails
                   title="StepxRevolution"
-                  description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi."
+                  description="StepX Revolution est une application mobile de compteur de pas qui transforme l'activité physique quotidienne en une aventure de science-fiction gamifiée et monétisable. L'idée n'est pas seulement de suivre les pas, mais de les intégrer dans un univers futuriste où chaque mouvement a de la valeur."
                   technologies={['Next.js', 'Firebase Studio', 'Vercel']}
                   liveUrl="https://stepxrevolution.com"
                 />
