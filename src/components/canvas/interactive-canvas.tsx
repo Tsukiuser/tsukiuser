@@ -6,6 +6,7 @@ import * as THREE from 'three';
 export function InteractiveCanvas() {
   const mountRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -24,6 +25,7 @@ export function InteractiveCanvas() {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
+    rendererRef.current = renderer;
     currentMount.appendChild(renderer.domElement);
 
     const particleCount = 5000;
@@ -62,13 +64,28 @@ export function InteractiveCanvas() {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
+    const handleScroll = () => {
+        const scrollY = window.scrollY;
+        const windowHeight = window.innerHeight;
+        const fadeEnd = windowHeight * 0.8;
+  
+        let opacity = 1;
+        if (scrollY > 0) {
+          opacity = Math.max(0, 1 - scrollY / fadeEnd);
+        }
+        
+        if (mountRef.current) {
+          mountRef.current.style.opacity = `${opacity}`;
+        }
+      };
+      window.addEventListener('scroll', handleScroll, { passive: true });
+
     const animate = () => {
       requestAnimationFrame(animate);
       const elapsedTime = clock.getElapsedTime();
       
       particleSystem.rotation.y = elapsedTime * 0.1;
 
-      // Make particles react to mouse
       const cameraTarget = new THREE.Vector3(mouseRef.current.x * 0.5, mouseRef.current.y * 0.5, 5);
       camera.position.lerp(cameraTarget, 0.05);
       camera.lookAt(scene.position);
@@ -89,6 +106,7 @@ export function InteractiveCanvas() {
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('scroll', handleScroll);
       if (currentMount && renderer.domElement) {
         currentMount.removeChild(renderer.domElement);
       }
