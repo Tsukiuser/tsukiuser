@@ -74,8 +74,8 @@ export function InteractiveCanvas() {
           opacity = Math.max(0, 1 - scrollY / fadeEnd);
         }
         
-        if (mountRef.current) {
-          mountRef.current.style.opacity = `${opacity}`;
+        if (rendererRef.current?.domElement) {
+          rendererRef.current.domElement.style.opacity = `${opacity}`;
         }
       };
       window.addEventListener('scroll', handleScroll, { passive: true });
@@ -113,5 +113,5 @@ export function InteractiveCanvas() {
     };
   }, []);
 
-  return <div ref={mountRef} className="w-full h-full absolute inset-0 z-0" />;
+  return <div ref={mountRef} className="w-full h-full fixed inset-0 z-0" />;
 }
