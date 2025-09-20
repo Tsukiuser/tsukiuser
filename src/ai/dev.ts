@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/generative-design-suggestions.ts';
+import '@/ai/flows/pattern-generation-from-prompt.ts';

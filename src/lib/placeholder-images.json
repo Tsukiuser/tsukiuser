@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "pattern-1",
+      "description": "Abstract geometric pattern",
+      "imageUrl": "https://picsum.photos/seed/pattern1/512/512",
+      "imageHint": "abstract geometric"
+    },
+    {
+      "id": "pattern-2",
+      "description": "Organic flowing lines pattern",
+      "imageUrl": "https://picsum.photos/seed/pattern2/512/512",
+      "imageHint": "organic lines"
+    },
+    {
+      "id": "pattern-3",
+      "description": "Futuristic tech pattern",
+      "imageUrl": "https://picsum.photos/seed/pattern3/512/512",
+      "imageHint": "futuristic tech"
+    }
+  ]
 }
