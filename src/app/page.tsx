@@ -1,5 +1,6 @@
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
+import { ProjectDetails } from '@/components/project-details';
 import { ArrowDown } from 'lucide-react';
 
 export default function Home() {
@@ -21,14 +22,24 @@ export default function Home() {
           </div>
         </div>
         <div id="content" className="min-h-screen bg-background relative p-8 md:p-16">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl font-bold mb-12 text-center">Mes Projets</h2>
-            <div className="flex justify-center">
-              <ProjectCard
-                title="StepxRevolution"
-                image1="/stepxrevolution1.png"
-                image2="/stepxrevolution2.png"
-              />
+          <div className="max-w-6xl mx-auto">
+            <h2 className="text-4xl font-bold mb-16 text-center">Mes Projets</h2>
+            <div className="grid md:grid-cols-2 gap-16 items-center">
+              <div>
+                <ProjectCard
+                  title="StepxRevolution"
+                  image1="/stepxrevolution1.png"
+                  image2="/stepxrevolution2.png"
+                />
+              </div>
+              <div>
+                <ProjectDetails
+                  title="StepxRevolution"
+                  description="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non risus. Suspendisse lectus tortor, dignissim sit amet, adipiscing nec, ultricies sed, dolor. Cras elementum ultrices diam. Maecenas ligula massa, varius a, semper congue, euismod non, mi."
+                  technologies={['Next.js', 'Firebase', 'Stripe']}
+                  liveUrl="https://stepxrevolution.com"
+                />
+              </div>
             </div>
           </div>
         </div>
