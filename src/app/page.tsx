@@ -46,14 +46,14 @@ export default function Home() {
             <div className="my-16 md:my-24 h-px w-full bg-border"></div>
 
             <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-              <div className="order-last md:order-first flex justify-center">
+              <div className="md:order-last flex justify-center">
                 <ProjectCard
                   title="Chronopulse"
                   image1="/chronopulse1.png"
                   image2="/chronopulse2.png"
                 />
               </div>
-              <div className="order-first md:order-last">
+              <div className="md:order-first">
                 <ProjectDetails
                   title="Chronopulse"
                   description="ChronoPulse transforme n'importe quel écran en une horloge 'always-on' qui est à la fois une œuvre d'art et un outil fonctionnel. C'est une fusion de design et de technologie, offrant une personnalisation poussée (polices, couleurs, fonds d'écran animés) tout en intégrant des mécanismes intelligents, comme un positionnement dynamique, pour préserver la durée de vie de l'écran. C'est plus qu'une simple horloge ; c'est une expérience visuelle vivante et élégante."
