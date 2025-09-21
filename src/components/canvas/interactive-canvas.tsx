@@ -56,13 +56,24 @@ export function InteractiveCanvas() {
 
     const clock = new THREE.Clock();
 
-    const handleMouseMove = (event: MouseEvent) => {
-      mouseRef.current.x =
-        (event.clientX / window.innerWidth) * 2 - 1;
-      mouseRef.current.y =
-        -(event.clientY / window.innerHeight) * 2 + 1;
+    const updateMousePosition = (clientX: number, clientY: number) => {
+      mouseRef.current.x = (clientX / window.innerWidth) * 2 - 1;
+      mouseRef.current.y = -(clientY / window.innerHeight) * 2 + 1;
     };
+
+    const handleMouseMove = (event: MouseEvent) => {
+      updateMousePosition(event.clientX, event.clientY);
+    };
+
+    const handleTouchMove = (event: TouchEvent) => {
+      if (event.touches.length > 0) {
+        updateMousePosition(event.touches[0].clientX, event.touches[0].clientY);
+      }
+    };
+
     window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+
 
     const handleScroll = () => {
         const scrollY = window.scrollY;
@@ -106,6 +117,7 @@ export function InteractiveCanvas() {
     return () => {
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('touchmove', handleTouchMove);
       window.removeEventListener('scroll', handleScroll);
       if (currentMount && renderer.domElement) {
         currentMount.removeChild(renderer.domElement);

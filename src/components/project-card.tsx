@@ -15,12 +15,12 @@ export function ProjectCard({ title, image1, image2 }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [transform, setTransform] = useState('');
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+  const handleInteractionMove = (clientX: number, clientY: number) => {
     if (!cardRef.current) return;
 
     const rect = cardRef.current.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
 
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
@@ -31,8 +31,19 @@ export function ProjectCard({ title, image1, image2 }: ProjectCardProps) {
     setTransform(`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`);
   };
 
-  const handleMouseLeave = () => {
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    handleInteractionMove(e.clientX, e.clientY);
+  };
+  
+  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    if(e.touches.length > 0) {
+      handleInteractionMove(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  };
+
+  const handleInteractionEnd = () => {
     setTransform('perspective(1000px) rotateX(0deg) rotateY(0deg)');
+    setIsHovered(false);
   };
 
   return (
@@ -41,9 +52,12 @@ export function ProjectCard({ title, image1, image2 }: ProjectCardProps) {
       className="w-full max-w-[500px] aspect-[5/3] rounded-lg transition-transform duration-300 ease-out"
       style={{ transformStyle: 'preserve-3d', transform: transform }}
       onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      onMouseLeave={handleInteractionEnd}
       onMouseEnter={() => setIsHovered(true)}
       onMouseOut={() => setIsHovered(false)}
+      onTouchMove={handleTouchMove}
+      onTouchStart={() => setIsHovered(true)}
+      onTouchEnd={handleInteractionEnd}
     >
       <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xl">
         <Image
