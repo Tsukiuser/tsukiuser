@@ -62,6 +62,26 @@ export default function Home() {
                 />
               </div>
             </div>
+
+            <div className="my-16 md:my-24 h-px w-full bg-border"></div>
+
+            <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+              <div className="flex justify-center">
+                <ProjectCard
+                  title="LightAudio"
+                  image1="/lightaudio1.png"
+                  image2="/lightaudio2.png"
+                />
+              </div>
+              <div>
+                <ProjectDetails
+                  title="LightAudio"
+                  description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                  technologies={['Next.js', 'Audio', 'PWA']}
+                  liveUrl="https://tsukiuser.github.io/LightAudio"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
