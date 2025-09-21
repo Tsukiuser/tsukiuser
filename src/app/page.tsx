@@ -76,7 +76,7 @@ export default function Home() {
               <div>
                 <ProjectDetails
                   title="LightAudio"
-                  description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+                  description="LightAudio est une application web moderne conçue pour redécouvrir et écouter votre bibliothèque musicale locale, directement dans votre navigateur, sans dépendre d'un service de streaming."
                   technologies={['Next.js', 'Audio', 'PWA']}
                   liveUrl="https://tsukiuser.github.io/LightAudio"
                 />
