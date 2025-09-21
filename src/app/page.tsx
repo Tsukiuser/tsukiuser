@@ -22,11 +22,11 @@ export default function Home() {
             <ArrowDown className="h-8 w-8 text-muted-foreground" />
           </div>
         </div>
-        <div id="content" className="min-h-screen bg-background relative p-8 md:p-16">
+        <div id="content" className="min-h-screen bg-background relative p-4 md:p-16">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-4xl font-bold mb-16 text-center">Mes Projets</h2>
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div>
+            <h2 className="text-4xl font-bold mb-12 md:mb-16 text-center">Mes Projets</h2>
+            <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+              <div className="flex justify-center">
                 <ProjectCard
                   title="StepxRevolution"
                   image1="/stepxrevolution1.png"
@@ -43,22 +43,22 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="my-24 h-px w-full bg-border"></div>
+            <div className="my-16 md:my-24 h-px w-full bg-border"></div>
 
-            <div className="grid md:grid-cols-2 gap-16 items-center">
-              <div>
+            <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+              <div className="order-last md:order-first flex justify-center">
+                <ProjectCard
+                  title="Chronopulse"
+                  image1="/chronopulse1.png"
+                  image2="/chronopulse2.png"
+                />
+              </div>
+              <div className="order-first md:order-last">
                 <ProjectDetails
                   title="Chronopulse"
                   description="ChronoPulse transforme n'importe quel écran en une horloge 'always-on' qui est à la fois une œuvre d'art et un outil fonctionnel. C'est une fusion de design et de technologie, offrant une personnalisation poussée (polices, couleurs, fonds d'écran animés) tout en intégrant des mécanismes intelligents, comme un positionnement dynamique, pour préserver la durée de vie de l'écran. C'est plus qu'une simple horloge ; c'est une expérience visuelle vivante et élégante."
                   technologies={['Next.js', 'PWA', 'Always On Display']}
                   liveUrl="https://chronopulse-pi.vercel.app"
-                />
-              </div>
-              <div>
-                <ProjectCard
-                  title="Chronopulse"
-                  image1="/chronopulse1.png"
-                  image2="/chronopulse2.png"
                 />
               </div>
             </div>

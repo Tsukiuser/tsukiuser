@@ -38,7 +38,7 @@ export function ProjectCard({ title, image1, image2 }: ProjectCardProps) {
   return (
     <div
       ref={cardRef}
-      className="w-[500px] h-[300px] rounded-lg transition-transform duration-300 ease-out"
+      className="w-full max-w-[500px] aspect-[5/3] rounded-lg transition-transform duration-300 ease-out"
       style={{ transformStyle: 'preserve-3d', transform: transform }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
