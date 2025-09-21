@@ -3,8 +3,8 @@ import { Toaster } from '@/components/ui/toaster';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Pixel Virtuoso',
-  description: 'An interactive design and development canvas.',
+  title: 'Victor Martinez - Portfolio',
+  description: 'Découvrez mes projets et mes créations.',
 };
 
 export default function RootLayout({
