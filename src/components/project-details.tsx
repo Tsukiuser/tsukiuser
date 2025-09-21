@@ -7,7 +7,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 interface ProjectDetailsProps {
   title: string;
-  subtitle?: string;
+  tags?: string[];
   description: string;
   technologies: string[];
   liveUrl: string;
@@ -15,7 +15,7 @@ interface ProjectDetailsProps {
 
 export function ProjectDetails({
   title,
-  subtitle,
+  tags,
   description,
   technologies,
   liveUrl,
@@ -23,10 +23,12 @@ export function ProjectDetails({
   return (
     <div className="flex flex-col items-start">
       <h3 className="text-3xl font-bold">{title}</h3>
-      {subtitle && (
-        <p className="text-lg text-muted-foreground mt-1">{subtitle}</p>
-      )}
       <div className="flex flex-wrap gap-2 my-4">
+        {tags && tags.map((tag) => (
+          <Badge key={tag} variant="default">
+            {tag}
+          </Badge>
+        ))}
         {technologies.map((tech) => (
           <Badge key={tech} variant="secondary">
             {tech}

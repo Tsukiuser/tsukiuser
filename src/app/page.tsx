@@ -36,7 +36,7 @@ export default function Home() {
               <div>
                 <ProjectDetails
                   title="StepxRevolution"
-                  subtitle="Bénévole"
+                  tags={['Bénévole']}
                   description="StepX Revolution est une application mobile de compteur de pas qui transforme l'activité physique quotidienne en une aventure de science-fiction gamifiée et monétisable. L'idée n'est pas seulement de suivre les pas, mais de les intégrer dans un univers futuriste où chaque mouvement a de la valeur."
                   technologies={['Next.js', 'Firebase Studio', 'Vercel']}
                   liveUrl="https://stepxrevolution.com"
@@ -57,7 +57,7 @@ export default function Home() {
               <div className="md:order-first">
                 <ProjectDetails
                   title="Chronopulse"
-                  subtitle="Hobby"
+                  tags={['Hobby']}
                   description="ChronoPulse transforme n'importe quel écran en une horloge 'always-on' qui est à la fois une œuvre d'art et un outil fonctionnel. C'est une fusion de design et de technologie, offrant une personnalisation poussée (polices, couleurs, fonds d'écran animés) tout en intégrant des mécanismes intelligents, comme un positionnement dynamique, pour préserver la durée de vie de l'écran. C'est plus qu'une simple horloge ; c'est une expérience visuelle vivante et élégante."
                   technologies={['Next.js', 'PWA', 'Always On Display']}
                   liveUrl="https://chronopulse-pi.vercel.app"
@@ -78,7 +78,7 @@ export default function Home() {
               <div>
                 <ProjectDetails
                   title="LightAudio"
-                  subtitle="Hobby"
+                  tags={['Hobby']}
                   description="LightAudio est une application web moderne conçue pour redécouvrir et écouter votre bibliothèque musicale locale, directement dans votre navigateur, sans dépendre d'un service de streaming."
                   technologies={['Next.js', 'Audio', 'PWA']}
                   liveUrl="https://tsukiuser.github.io/LightAudio"
