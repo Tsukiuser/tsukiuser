@@ -1,8 +1,10 @@
 
+import Image from 'next/image';
+import Link from 'next/link';
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
 import { ProjectDetails } from '@/components/project-details';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Github } from 'lucide-react';
 
 export default function Home() {
   return (
@@ -24,6 +26,29 @@ export default function Home() {
         </div>
         <div id="content" className="min-h-screen bg-background relative p-4 md:p-16">
           <div className="max-w-6xl mx-auto">
+            <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
+              <Image
+                src="/pp.png"
+                alt="Photo de profil de Tsukiuser"
+                width={128}
+                height={128}
+                className="rounded-full w-24 h-24 md:w-32 md:h-32 object-cover"
+              />
+              <div className="text-center md:text-left">
+                <h3 className="text-3xl font-bold">tsukiuser</h3>
+                <Link
+                  href="https://github.com/Tsukiuser"
+                  target="_blank"
+                  className="text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-2 mt-1"
+                >
+                  <Github className="h-4 w-4" />
+                  Accéder à GitHub
+                </Link>
+              </div>
+            </div>
+
+            <div className="my-16 md:my-24 h-px w-full bg-border"></div>
+
             <h2 className="text-4xl font-bold mb-12 md:mb-16 text-center">Mes Projets</h2>
             <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
               <div className="flex justify-center">
