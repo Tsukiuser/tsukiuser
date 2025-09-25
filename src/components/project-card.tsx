@@ -25,8 +25,8 @@ export function ProjectCard({ title, image1, image2 }: ProjectCardProps) {
     const centerX = rect.width / 2;
     const centerY = rect.height / 2;
 
-    const rotateX = ((y - centerY) / centerY) * -10; // Max rotation 10 degrees
-    const rotateY = ((x - centerX) / centerX) * 10; // Max rotation 10 degrees
+    const rotateX = ((y - centerY) / centerY) * -15; // Max rotation 15 degrees
+    const rotateY = ((x - centerX) / centerX) * 15; // Max rotation 15 degrees
 
     setTransform(`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`);
   };
