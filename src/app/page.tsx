@@ -10,6 +10,12 @@ import { ProjectDetails } from '@/components/project-details';
 import { ArrowDown, Github, ArrowUpRight, Atom } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VercelIcon, NextJsIcon, FirebaseIcon } from '@/components/tech-icons';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 export default function Home() {
   const profilePicRef = useRef<HTMLDivElement>(null);
@@ -75,12 +81,42 @@ export default function Home() {
               </div>
               <div className="text-center md:text-left">
                 <h3 className="text-3xl font-bold">tsukiuser</h3>
-                <div className="flex items-center justify-center md:justify-start gap-3 my-3">
-                  <VercelIcon className="h-5 w-5 text-foreground" />
-                  <NextJsIcon className="h-5 w-5 text-foreground" />
-                  <Atom className="h-5 w-5 text-foreground" />
-                  <FirebaseIcon className="h-5 w-5 text-foreground" />
-                </div>
+                <TooltipProvider>
+                  <div className="flex items-center justify-center md:justify-start gap-3 my-3">
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <VercelIcon className="h-5 w-5 text-foreground" />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Vercel</p>
+                      </TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <NextJsIcon className="h-5 w-5 text-foreground" />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Next.js</p>
+                      </TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Atom className="h-5 w-5 text-foreground" />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>React</p>
+                      </TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <FirebaseIcon className="h-5 w-5 text-foreground" />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Firebase</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </div>
+                </TooltipProvider>
                  <Button asChild variant="link" className="text-muted-foreground p-0 h-auto mt-1">
                   <Link
                     href="https://github.com/Tsukiuser"
