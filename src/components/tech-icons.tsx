@@ -16,16 +16,29 @@ export const VercelIcon = (props: SVGProps<SVGSVGElement>) => (
 
 export const NextJsIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg
-    viewBox="0 0 128 128"
-    fill="currentColor"
+    viewBox="0 0 200 200"
+    fill="none"
     {...props}
   >
-    <path
-      d="M64 0C28.653 0 0 28.653 0 64s28.653 64 64 64 64-28.653 64-64S99.347 0 64 0zm0 122.286C31.9 122.286 5.714 96.1 5.714 64S31.9 5.714 64 5.714c32.1 0 58.286 26.186 58.286 58.286S96.1 122.286 64 122.286z"
-    />
-    <path
-      d="M89.263 43.511h-10.68L56.36 76.496v-32.99h-8.869v47.939h10.68L80.393 54.46v32.99h8.87v-47.94z"
-    />
+    <g clipPath="url(#clip0_4_2)">
+      <line x1="56.5" y1="55" x2="56.5" y2="145" stroke="currentColor" strokeWidth="21"/>
+      <line x1="141.5" y1="55" x2="141.5" y2="145" stroke="url(#paint0_linear_4_2_next)" strokeWidth="21"/>
+      <line x1="59.4615" y1="62.6124" x2="159.461" y2="163.612" stroke="url(#paint1_linear_4_2_next)" strokeWidth="21"/>
+      <circle cx="100" cy="100" r="95.5" stroke="currentColor" strokeWidth="9"/>
+    </g>
+    <defs>
+      <linearGradient id="paint0_linear_4_2_next" x1="130.5" y1="55" x2="130.5" y2="145" gradientUnits="userSpaceOnUse">
+        <stop offset="0.482392" stopColor="currentColor"/>
+        <stop offset="0.690344" stopColor="hsl(var(--background))"/>
+      </linearGradient>
+      <linearGradient id="paint1_linear_4_2_next" x1="51.6447" y1="70.3518" x2="151.645" y2="171.352" gradientUnits="userSpaceOnUse">
+        <stop offset="0.513967" stopColor="currentColor"/>
+        <stop offset="1" stopColor="hsl(var(--background))"/>
+      </linearGradient>
+      <clipPath id="clip0_4_2">
+        <rect width="200" height="200" fill="white"/>
+      </clipPath>
+    </defs>
   </svg>
 );
 
