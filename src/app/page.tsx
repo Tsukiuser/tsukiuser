@@ -112,7 +112,7 @@ export default function Home() {
                         <FirebaseIcon className="h-5 w-5 text-foreground" />
                       </TooltipTrigger>
                       <TooltipContent>
-                        <p>Firebase</p>
+                        <p>Firebase Studio</p>
                       </TooltipContent>
                     </Tooltip>
                   </div>
