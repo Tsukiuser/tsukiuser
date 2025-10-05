@@ -7,8 +7,9 @@ import Link from 'next/link';
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
 import { ProjectDetails } from '@/components/project-details';
-import { ArrowDown, Github, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, Github, ArrowUpRight, Atom } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { VercelIcon, NextJsIcon, FirebaseIcon } from '@/components/tech-icons';
 
 export default function Home() {
   const profilePicRef = useRef<HTMLDivElement>(null);
@@ -74,6 +75,12 @@ export default function Home() {
               </div>
               <div className="text-center md:text-left">
                 <h3 className="text-3xl font-bold">tsukiuser</h3>
+                <div className="flex items-center justify-center md:justify-start gap-3 my-3">
+                  <VercelIcon className="h-5 w-5 text-foreground" />
+                  <NextJsIcon className="h-5 w-5 text-foreground" />
+                  <Atom className="h-5 w-5 text-foreground" />
+                  <FirebaseIcon className="h-5 w-5 text-foreground" />
+                </div>
                  <Button asChild variant="link" className="text-muted-foreground p-0 h-auto mt-1">
                   <Link
                     href="https://github.com/Tsukiuser"
