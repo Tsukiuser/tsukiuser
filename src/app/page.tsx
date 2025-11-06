@@ -192,6 +192,74 @@ export default function Home() {
                 />
               </div>
             </div>
+
+            <div className="my-24 md:my-32 h-px w-full bg-border"></div>
+
+            <h2 className="text-4xl font-bold mb-16 md:mb-20 text-center">Autres bouffeurs de claviers</h2>
+
+            {/* Example Friend Profile Section Start */}
+            <div className="mb-16 md:mb-24">
+              <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
+                <div
+                  className="w-24 h-24 md:w-32 md:h-32 rounded-full transition-transform duration-300 ease-out"
+                  style={{ transformStyle: 'preserve-3d' }}
+                >
+                  <Image
+                    src="https://picsum.photos/seed/friend1/128/128"
+                    alt="Photo de profil d'un ami développeur"
+                    width={128}
+                    height={128}
+                    className="rounded-full w-full h-full object-cover shadow-2xl"
+                  />
+                </div>
+                <div className="text-center md:text-left">
+                  <h3 className="text-3xl font-bold">Pseudo de l'ami</h3>
+                  <TooltipProvider>
+                    <div className="flex items-center justify-center md:justify-start gap-3 my-3">
+                      {/* Add relevant tech icons for your friend here */}
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Atom className="h-5 w-5 text-foreground" />
+                        </TooltipTrigger>
+                        <TooltipContent>
+                          <p>React</p>
+                        </TooltipContent>
+                      </Tooltip>
+                    </div>
+                  </TooltipProvider>
+                  <Button asChild variant="link" className="text-muted-foreground p-0 h-auto mt-1">
+                    <Link
+                      href="#" // Replace with friend's GitHub URL
+                      target="_blank"
+                    >
+                      <Github className="mr-2 h-4 w-4" />
+                      Accéder à GitHub
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+                <div className="flex justify-center">
+                  <ProjectCard
+                    title="Nom du Projet de l'ami"
+                    image1="https://picsum.photos/seed/friend-project1/500/300"
+                    image2="https://picsum.photos/seed/friend-project2/500/300"
+                  />
+                </div>
+                <div>
+                  <ProjectDetails
+                    title="Nom du Projet de l'ami"
+                    tags={['Tag 1', 'Tag 2']}
+                    description="Description du projet de votre ami. Mettez en avant les aspects les plus intéressants et son rôle dans sa réalisation."
+                    technologies={['Technologie 1', 'Technologie 2']}
+                    liveUrl="#" // Replace with friend's project URL
+                  />
+                </div>
+              </div>
+            </div>
+            {/* Example Friend Profile Section End */}
+
           </div>
         </div>
       </div>
