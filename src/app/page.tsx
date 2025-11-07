@@ -213,7 +213,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="text-center md:text-left">
-                  <h3 className="text-3xl font-bold">Pseudo de l'ami</h3>
+                  <h3 className="text-3xl font-bold">Raphleouf74</h3>
                   <TooltipProvider>
                     <div className="flex items-center justify-center md:justify-start gap-3 my-3">
                       {/* Add relevant tech icons for your friend here */}
@@ -229,7 +229,7 @@ export default function Home() {
                   </TooltipProvider>
                   <Button asChild variant="link" className="text-muted-foreground p-0 h-auto mt-1">
                     <Link
-                      href="#" // Replace with friend's GitHub URL
+                      href="https://github.com/Raphleouf74/"
                       target="_blank"
                     >
                       <Github className="mr-2 h-4 w-4" />
@@ -242,18 +242,18 @@ export default function Home() {
               <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
                 <div className="flex justify-center">
                   <ProjectCard
-                    title="Nom du Projet de l'ami"
+                    title="Moodshare"
                     image1="https://picsum.photos/seed/friend-project1/500/300"
                     image2="https://picsum.photos/seed/friend-project2/500/300"
                   />
                 </div>
                 <div>
                   <ProjectDetails
-                    title="Nom du Projet de l'ami"
+                    title="Moodshare"
                     tags={['Tag 1', 'Tag 2']}
                     description="Description du projet de votre ami. Mettez en avant les aspects les plus intéressants et son rôle dans sa réalisation."
                     technologies={['Technologie 1', 'Technologie 2']}
-                    liveUrl="#" // Replace with friend's project URL
+                    liveUrl="https://moodsharing.netlify.app/"
                   />
                 </div>
               </div>
