@@ -1,13 +1,12 @@
 
 'use client';
 
-import { useRef, useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { AnimatedProfilePic } from '@/components/animated-profile-pic';
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
 import { ProjectDetails } from '@/components/project-details';
-import { ArrowDown, Github, ArrowUpRight, Atom } from 'lucide-react';
+import { ArrowDown, Github, Atom } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VercelIcon, NextJsIcon, FirebaseIcon, FigmaIcon, AdobeIcon } from '@/components/tech-icons';
 import {
@@ -18,30 +17,6 @@ import {
 } from '@/components/ui/tooltip';
 
 export default function Home() {
-  const profilePicRef = useRef<HTMLDivElement>(null);
-  const [profilePicTransform, setProfilePicTransform] = useState('');
-
-  const handleProfilePicMove = (clientX: number, clientY: number) => {
-    if (!profilePicRef.current) return;
-
-    const rect = profilePicRef.current.getBoundingClientRect();
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    const rotateX = ((y - centerY) / centerY) * -20;
-    const rotateY = ((x - centerX) / centerX) * 20;
-
-    setProfilePicTransform(`perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`);
-  };
-  
-  const handleProfilePicEnd = () => {
-    setProfilePicTransform('perspective(1000px) rotateX(0deg) rotateY(0deg)');
-  };
-
-
   return (
     <div>
       <InteractiveCanvas />
@@ -62,23 +37,7 @@ export default function Home() {
         <div id="content" className="min-h-screen bg-background relative p-4 md:p-16">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
-               <div
-                ref={profilePicRef}
-                className="w-24 h-24 md:w-32 md:h-32 rounded-full transition-transform duration-300 ease-out"
-                style={{ transformStyle: 'preserve-3d', transform: profilePicTransform }}
-                onMouseMove={(e) => handleProfilePicMove(e.clientX, e.clientY)}
-                onMouseLeave={handleProfilePicEnd}
-                onTouchMove={(e) => e.touches.length > 0 && handleProfilePicMove(e.touches[0].clientX, e.touches[0].clientY)}
-                onTouchEnd={handleProfilePicEnd}
-              >
-                <Image
-                  src="/pp.png"
-                  alt="Photo de profil de Tsukiuser"
-                  width={128}
-                  height={128}
-                  className="rounded-full w-full h-full object-cover shadow-2xl"
-                />
-              </div>
+              <AnimatedProfilePic src="/pp.png" alt="Photo de profil de Tsukiuser" />
               <div className="text-center md:text-left">
                 <h3 className="text-3xl font-bold">tsukiuser</h3>
                 <TooltipProvider>
@@ -215,18 +174,7 @@ export default function Home() {
 
             <div className="mb-16 md:mb-24">
               <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
-                <div
-                  className="w-24 h-24 md:w-32 md:h-32 rounded-full transition-transform duration-300 ease-out"
-                  style={{ transformStyle: 'preserve-3d' }}
-                >
-                  <Image
-                    src="https://picsum.photos/seed/friend1/128/128"
-                    alt="Photo de profil d'un ami développeur"
-                    width={128}
-                    height={128}
-                    className="rounded-full w-full h-full object-cover shadow-2xl"
-                  />
-                </div>
+                <AnimatedProfilePic src="https://picsum.photos/seed/friend1/128/128" alt="Photo de profil de Raphleouf74" />
                 <div className="text-center md:text-left">
                   <h3 className="text-3xl font-bold">Raphleouf74</h3>
                   <TooltipProvider>
@@ -257,18 +205,7 @@ export default function Home() {
             
             <div className="mb-16 md:mb-24">
               <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
-                <div
-                  className="w-24 h-24 md:w-32 md:h-32 rounded-full transition-transform duration-300 ease-out"
-                  style={{ transformStyle: 'preserve-3d' }}
-                >
-                  <Image
-                    src="/mysticsaba.jpg"
-                    alt="Photo de profil d'un ami développeur"
-                    width={128}
-                    height={128}
-                    className="rounded-full w-full h-full object-cover shadow-2xl"
-                  />
-                </div>
+                <AnimatedProfilePic src="/mysticsaba.jpg" alt="Photo de profil de MysticSaba" />
                 <div className="text-center md:text-left">
                   <h3 className="text-3xl font-bold">MysticSaba</h3>
                   <TooltipProvider>
@@ -303,5 +240,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
