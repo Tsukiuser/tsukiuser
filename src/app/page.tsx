@@ -254,25 +254,6 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-
-              <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-                <div className="flex justify-center">
-                  <ProjectCard
-                    title="Moodshare"
-                    image1="https://picsum.photos/seed/friend-project1/500/300"
-                    image2="https://picsum.photos/seed/friend-project2/500/300"
-                  />
-                </div>
-                <div>
-                  <ProjectDetails
-                    title="Moodshare"
-                    tags={['Tag 1', 'Tag 2']}
-                    description="Description du projet de votre ami. Mettez en avant les aspects les plus intéressants et son rôle dans sa réalisation."
-                    technologies={['Technologie 1', 'Technologie 2']}
-                    liveUrl="https://moodsharing.netlify.app/"
-                  />
-                </div>
-              </div>
             </div>
             {/* Example Friend Profile Section End */}
 
