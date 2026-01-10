@@ -262,7 +262,7 @@ export default function Home() {
                   style={{ transformStyle: 'preserve-3d' }}
                 >
                   <Image
-                    src="https://picsum.photos/seed/friend2/128/128"
+                    src="/mysticsaba.jpg"
                     alt="Photo de profil d'un ami développeur"
                     width={128}
                     height={128}
@@ -286,7 +286,7 @@ export default function Home() {
                   </TooltipProvider>
                   <Button asChild variant="link" className="text-muted-foreground p-0 h-auto mt-1">
                     <Link
-                      href="https://github.com/"
+                      href="https://github.com/MysticSaba-max"
                       target="_blank"
                     >
                       <Github className="mr-2 h-4 w-4" />
@@ -303,3 +303,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
