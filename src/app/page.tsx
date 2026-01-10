@@ -9,7 +9,7 @@ import { ProjectCard } from '@/components/project-card';
 import { ProjectDetails } from '@/components/project-details';
 import { ArrowDown, Github, ArrowUpRight, Atom } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { VercelIcon, NextJsIcon, FirebaseIcon } from '@/components/tech-icons';
+import { VercelIcon, NextJsIcon, FirebaseIcon, FigmaIcon, AdobeIcon } from '@/components/tech-icons';
 import {
   Tooltip,
   TooltipContent,
@@ -115,9 +115,25 @@ export default function Home() {
                         <p>Firebase Studio</p>
                       </TooltipContent>
                     </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <FigmaIcon className="h-5 w-5 text-foreground" />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Figma</p>
+                      </TooltipContent>
+                    </Tooltip>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <AdobeIcon className="h-5 w-5 text-foreground" />
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        <p>Adobe Suite</p>
+                      </TooltipContent>
+                    </Tooltip>
                   </div>
                 </TooltipProvider>
-                 <Button asChild variant="link" className="text-muted-foreground p-0 h-auto mt-1">
+                 <Button asChild>
                   <Link
                     href="https://github.com/Tsukiuser"
                     target="_blank"
