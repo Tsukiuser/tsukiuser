@@ -49,7 +49,7 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
           : 'opacity-0 -translate-y-10 pointer-events-none'
       )}
     >
-      <div className="flex items-center gap-2 bg-card/80 backdrop-blur-sm p-1 rounded-xl shadow-lg border border-border/10">
+      <div className="flex items-center gap-2 bg-card/80 backdrop-blur-sm p-1.5 rounded-xl shadow-lg border border-border/10">
         <div className="h-8 w-8 flex items-center justify-center">
             <TsukiuserLogoIcon className="h-6 w-auto text-foreground" />
         </div>
