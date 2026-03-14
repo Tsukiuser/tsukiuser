@@ -23,7 +23,6 @@ type ActiveView = 'projets' | 'reseaux';
 
 export default function Home() {
   const [isSticky, setIsSticky] = useState(false);
-  const navbarAnchorRef = useRef<HTMLDivElement>(null);
   const projectsTitleRef = useRef<HTMLHeadingElement>(null);
   const [activeView, setActiveView] = useState<ActiveView>('projets');
 
@@ -49,6 +48,7 @@ export default function Home() {
   return (
     <div className='snap-y snap-mandatory scroll-smooth'>
       <InteractiveCanvas />
+      <Navbar isSticky={isSticky} activeView={activeView} setActiveView={setActiveView} />
       <div className="relative z-10">
         <div className="h-screen flex flex-col items-center justify-center text-center snap-start">
           <section className="px-4">
@@ -66,9 +66,7 @@ export default function Home() {
         <div id="content" className="min-h-screen bg-background relative p-4 md:p-16 snap-start">
           <div className="max-w-6xl mx-auto">
             
-            <div ref={navbarAnchorRef} className="h-24 flex items-start justify-center">
-                <Navbar isSticky={isSticky} activeView={activeView} setActiveView={setActiveView} />
-            </div>
+            <div className="h-24" />
 
             <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
               <AnimatedProfilePic src="/pp.png" alt="Photo de profil de Tsukiuser" />
