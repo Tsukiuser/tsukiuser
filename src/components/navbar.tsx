@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useLayoutEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { TsukiuserLogoIcon } from '@/components/icons';
 
@@ -18,7 +18,10 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
   const reseauxRef = useRef<HTMLButtonElement>(null);
   const buttonsContainerRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  // useLayoutEffect runs synchronously after DOM mutations but before the browser paints.
+  // This is crucial for measuring DOM elements (like a button's position) immediately after they are rendered
+  // to prevent animation glitches, like the pill sliding from an incorrect initial position.
+  useLayoutEffect(() => {
     const updatePillPosition = () => {
       const activeRef = activeView === 'projets' ? projectsRef.current : reseauxRef.current;
       if (activeRef && buttonsContainerRef.current) {
@@ -61,10 +64,7 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
           )}
         >
           <div
-            className={cn(
-              'absolute h-full top-0 bg-primary rounded-md shadow-sm transition-all duration-300 ease-in-out',
-              isSticky ? 'opacity-100' : 'opacity-0'
-            )}
+            className="absolute h-full top-0 bg-primary rounded-md shadow-sm transition-all duration-300 ease-in-out"
             style={{ ...pillStyle }}
           />
           <button
