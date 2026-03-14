@@ -1,17 +1,18 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
-import { PeaceHandIcon } from '@/components/icons';
+import { useRef, useEffect, useState } from 'react';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 
 type ActiveView = 'projets' | 'reseaux';
 
 interface NavbarProps {
   isSticky: boolean;
+  activeView: ActiveView;
+  setActiveView: (view: ActiveView) => void;
 }
 
-export function Navbar({ isSticky }: NavbarProps) {
-    const [activeView, setActiveView] = useState<ActiveView>('projets');
+export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
     const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
 
     const projectsRef = useRef<HTMLButtonElement>(null);
@@ -20,26 +21,19 @@ export function Navbar({ isSticky }: NavbarProps) {
 
     useEffect(() => {
         const updatePillPosition = () => {
-            if (activeView === 'projets' && projectsRef.current) {
+            const activeRef = activeView === 'projets' ? projectsRef.current : reseauxRef.current;
+            if (activeRef) {
                 setPillStyle({
-                    left: projectsRef.current.offsetLeft,
-                    width: projectsRef.current.offsetWidth,
-                });
-            } else if (activeView === 'reseaux' && reseauxRef.current) {
-                setPillStyle({
-                    left: reseauxRef.current.offsetLeft,
-                    width: reseauxRef.current.offsetWidth,
+                    left: activeRef.offsetLeft,
+                    width: activeRef.offsetWidth,
                 });
             }
         };
 
-        // Initial update
         updatePillPosition();
         
-        // Update on resize
         window.addEventListener('resize', updatePillPosition);
 
-        // A small timeout can help ensure correct dimensions are read after initial render
         const timeoutId = setTimeout(updatePillPosition, 50);
 
         return () => {
@@ -57,9 +51,9 @@ export function Navbar({ isSticky }: NavbarProps) {
                     : 'relative'
             )}
         >
-            <div className="flex items-center gap-2 bg-card p-1.5 rounded-full shadow-lg border border-border/10">
-                <div className="p-2">
-                    <PeaceHandIcon className="h-5 w-5 text-foreground" />
+            <div className="flex items-center gap-2 bg-card p-1.5 rounded-xl shadow-lg border border-border/10">
+                <div className="p-1.5">
+                    <Image src="/logotsukiuserwebsite.svg" alt="Tsukiuser logo" width={24} height={24} />
                 </div>
                 <div ref={containerRef} className="relative flex items-center">
                     <div

@@ -45,7 +45,7 @@ body {
   .dark {
     --background: 0 0% 12%;
     --foreground: 0 0% 96.1%;
-    --card: 0 0% 12%;
+    --card: 240 5.9% 10%;
     --card-foreground: 0 0% 96.1%;
     --popover: 0 0% 12%;
     --popover-foreground: 0 0% 96.1%;
