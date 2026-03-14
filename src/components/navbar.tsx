@@ -49,8 +49,10 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
           : 'opacity-0 -translate-y-10 pointer-events-none'
       )}
     >
-      <div className="flex items-center gap-2 bg-card/80 backdrop-blur-sm p-2 rounded-xl shadow-lg border border-border/10">
-        <TsukiuserLogoIcon className="h-6 w-auto text-foreground" />
+      <div className="flex items-center gap-2 bg-card/80 backdrop-blur-sm p-1 rounded-xl shadow-lg border border-border/10">
+        <div className="h-8 w-8 flex items-center justify-center">
+            <TsukiuserLogoIcon className="h-6 w-auto text-foreground" />
+        </div>
         <div
           ref={buttonsContainerRef}
           className={cn(
@@ -66,7 +68,7 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
             ref={projectsRef}
             onClick={() => setActiveView('projets')}
             className={cn(
-              'relative z-10 px-5 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap',
+              'relative z-10 px-5 h-8 flex items-center rounded-md text-sm font-medium transition-colors whitespace-nowrap',
               activeView === 'projets'
                 ? 'text-primary-foreground'
                 : 'text-muted-foreground hover:text-foreground'
@@ -78,7 +80,7 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
             ref={reseauxRef}
             onClick={() => setActiveView('reseaux')}
             className={cn(
-              'relative z-10 px-5 py-2 rounded-md text-sm font-medium transition-colors whitespace-nowrap',
+              'relative z-10 px-5 h-8 flex items-center rounded-md text-sm font-medium transition-colors whitespace-nowrap',
               activeView === 'reseaux'
                 ? 'text-primary-foreground'
                 : 'text-muted-foreground hover:text-foreground'
