@@ -28,14 +28,9 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       const projectsTitle = projectsTitleRef.current;
-      const navbarPlaceholder = navbarAnchorRef.current;
 
       if (projectsTitle) {
         const stickyThreshold = projectsTitle.offsetTop - window.innerHeight / 2;
-        setIsSticky(window.scrollY > stickyThreshold);
-      } else if (navbarPlaceholder) {
-        // Fallback logic if the projects title ref is not available yet
-        const stickyThreshold = navbarPlaceholder.offsetTop - 24; // 24px is from `top-6`
         setIsSticky(window.scrollY > stickyThreshold);
       }
     };
@@ -218,24 +213,15 @@ export default function Home() {
                     <AnimatedProfilePic src="https://picsum.photos/seed/instagram/128/128" alt="Photo de profil Instagram" />
                     <div className="text-center md:text-left">
                       <h3 className="text-3xl font-bold">@tsukiuser.design.ae</h3>
-                       <TooltipProvider>
-                        <div className="flex items-center justify-center md:justify-start gap-3 my-3">
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                               <Instagram className="h-5 w-5 text-foreground" />
-                            </TooltipTrigger>
-                            <TooltipContent>
-                              <p>Instagram</p>
-                            </TooltipContent>
-                          </Tooltip>
-                        </div>
-                      </TooltipProvider>
-                      <Button asChild variant="link" className="text-muted-foreground p-0 h-auto mt-1">
+                       <p className="text-muted-foreground my-3">
+                        Mon compte design et motion design sur Instagram.
+                      </p>
+                      <Button asChild>
                         <Link
                           href="https://instagram.com/tsukiuser.design.ae"
                           target="_blank"
                         >
-                          <Github className="mr-2 h-4 w-4" />
+                          <Instagram className="mr-2 h-4 w-4" />
                           Accéder à Instagram
                         </Link>
                       </Button>
