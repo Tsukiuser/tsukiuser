@@ -29,14 +29,19 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
       }
     };
 
+    // Update pill position if the navbar is visible.
+    // This runs when the view or sticky state changes.
     if (isSticky) {
-      const timeoutId = setTimeout(updatePillPosition, 500); // Wait for animation
-      window.addEventListener('resize', updatePillPosition);
-      return () => {
-        clearTimeout(timeoutId);
-        window.removeEventListener('resize', updatePillPosition);
-      };
+      updatePillPosition();
     }
+    
+    // Also update on resize.
+    window.addEventListener('resize', updatePillPosition);
+    
+    // Cleanup listener.
+    return () => {
+      window.removeEventListener('resize', updatePillPosition);
+    };
   }, [activeView, isSticky]);
 
   return (
@@ -48,21 +53,21 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
           : 'opacity-0 -translate-y-10 pointer-events-none'
       )}
     >
-      <div className="flex items-center bg-card p-1.5 rounded-xl shadow-lg border border-border/10">
+      <div className="flex items-center bg-card/80 backdrop-blur-sm p-1.5 rounded-xl shadow-lg border border-border/10">
         <div className="p-1.5">
-          <TsukiuserLogoIcon className="h-6 w-auto text-foreground" />
+           <TsukiuserLogoIcon className="h-6 w-auto text-foreground" />
         </div>
         <div
           ref={buttonsContainerRef}
           className={cn(
-            'relative flex items-center overflow-hidden transition-[width] duration-500 ease-in-out',
+            'relative flex items-center justify-center overflow-hidden transition-[width] duration-500 ease-in-out',
             isSticky ? 'w-[212px]' : 'w-0'
           )}
         >
           <div
             className={cn(
               'absolute h-full top-0 bg-primary rounded-md shadow-sm transition-all duration-300 ease-in-out',
-              isSticky ? 'opacity-100 delay-300' : 'opacity-0'
+              isSticky ? 'opacity-100' : 'opacity-0'
             )}
             style={{ ...pillStyle }}
           />
