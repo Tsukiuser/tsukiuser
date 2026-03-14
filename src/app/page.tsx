@@ -23,17 +23,12 @@ type ActiveView = 'projets' | 'reseaux';
 
 export default function Home() {
   const [isSticky, setIsSticky] = useState(false);
-  const projectsTitleRef = useRef<HTMLHeadingElement>(null);
   const [activeView, setActiveView] = useState<ActiveView>('projets');
 
   useEffect(() => {
     const handleScroll = () => {
-      const projectsTitle = projectsTitleRef.current;
-
-      if (projectsTitle) {
-        const stickyThreshold = projectsTitle.offsetTop - window.innerHeight / 2;
-        setIsSticky(window.scrollY > stickyThreshold);
-      }
+      const threshold = window.innerHeight * 0.5;
+      setIsSticky(window.scrollY > threshold);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -46,7 +41,7 @@ export default function Home() {
 
 
   return (
-    <div className='snap-y snap-mandatory scroll-smooth'>
+    <div>
       <InteractiveCanvas />
       <Navbar isSticky={isSticky} activeView={activeView} setActiveView={setActiveView} />
       <div className="relative z-10">
@@ -148,7 +143,7 @@ export default function Home() {
             >
               {activeView === 'projets' && (
                 <>
-                  <h2 ref={projectsTitleRef} className="text-4xl font-bold mb-12 md:mb-16 text-center">Mes Projets</h2>
+                  <h2 className="text-4xl font-bold mb-12 md:mb-16 text-center">Mes Projets</h2>
                   <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
                     <div className="flex justify-center">
                       <ProjectCard
