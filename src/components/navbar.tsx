@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Peace } from 'lucide-react';
+import { Feather } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type ActiveView = 'projets' | 'reseaux';
@@ -26,7 +26,7 @@ export function Navbar({ isSticky, isVisible }: NavbarProps) {
         >
             <div className="flex items-center gap-1 bg-card p-1.5 rounded-full shadow-lg border border-border/10">
                 <div className="p-2">
-                    <Peace className="h-5 w-5 text-foreground" />
+                    <Feather className="h-5 w-5 text-foreground" />
                 </div>
                 <button
                     onClick={() => setActiveView('projets')}

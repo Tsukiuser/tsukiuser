@@ -7,7 +7,7 @@ import { AnimatedProfilePic } from '@/components/animated-profile-pic';
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
 import { ProjectDetails } from '@/components/project-details';
-import { ArrowDown, Github, Atom, Peace } from 'lucide-react';
+import { ArrowDown, Github, Atom } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VercelIcon, NextJsIcon, FirebaseIcon, FigmaIcon, AdobeIcon } from '@/components/tech-icons';
 import {
