@@ -6,7 +6,7 @@ import { AnimatedProfilePic } from '@/components/animated-profile-pic';
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
 import { ProjectDetails } from '@/components/project-details';
-import { ArrowDown, Github, Atom, Instagram } from 'lucide-react';
+import { ArrowDown, Github, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VercelIcon, NextJsIcon, FirebaseIcon, FigmaIcon, AdobeIcon } from '@/components/tech-icons';
 import {
@@ -16,6 +16,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { Navbar } from '@/components/navbar';
+import { Atom } from 'lucide-react';
 
 type ActiveView = 'projets' | 'reseaux';
 
@@ -155,7 +156,7 @@ export default function Home() {
                       tags={['Bénévole']}
                       description="StepX Revolution est une application mobile de compteur de pas qui transforme l'activité physique quotidienne en une aventure de science-fiction gamifiée et monétisable. L'idée n'est pas seulement de suivre les pas, mais de les intégrer dans un univers futuriste où chaque mouvement a de la valeur."
                       technologies={['Next.js', 'Firebase Studio', 'Vercel']}
-                      liveUrl="https://stepxrevolution.com"
+                      liveUrl="https://stepxrevolution.vercel.app"
                     />
                   </div>
                 </div>
@@ -198,6 +199,7 @@ export default function Home() {
                       description="LightAudio est une application web moderne conçue pour redécouvrir et écouter votre bibliothèque musicale locale, directement dans votre navigateur, sans dépendre d'un service de streaming."
                       technologies={['Next.js', 'Audio', 'PWA']}
                       liveUrl="https://tsukiuser.github.io/LightAudio"
+                      isStopped={true}
                     />
                   </div>
                 </div>

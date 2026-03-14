@@ -11,6 +11,7 @@ interface ProjectDetailsProps {
   description: string;
   technologies: string[];
   liveUrl: string;
+  isStopped?: boolean;
 }
 
 export function ProjectDetails({
@@ -19,16 +20,18 @@ export function ProjectDetails({
   description,
   technologies,
   liveUrl,
+  isStopped,
 }: ProjectDetailsProps) {
   return (
     <div className="flex flex-col items-start">
       <h3 className="text-3xl font-bold">{title}</h3>
       <div className="flex flex-wrap gap-2 my-4">
-        {tags && tags.map((tag) => (
-          <Badge key={tag} variant="default">
-            {tag}
-          </Badge>
-        ))}
+        {tags &&
+          tags.map((tag) => (
+            <Badge key={tag} variant="default">
+              {tag}
+            </Badge>
+          ))}
         {technologies.map((tech) => (
           <Badge key={tech} variant="secondary">
             {tech}
@@ -37,11 +40,17 @@ export function ProjectDetails({
       </div>
       <p className="text-muted-foreground mb-6 text-left">{description}</p>
       <div className="flex gap-4">
-        <Button asChild>
-          <Link href={liveUrl} target="_blank">
-            Accéder au site <ArrowUpRight className="ml-2 h-4 w-4" />
-          </Link>
-        </Button>
+        {isStopped ? (
+          <Button variant="secondary" disabled>
+            Arrêt du projet
+          </Button>
+        ) : (
+          <Button asChild>
+            <Link href={liveUrl} target="_blank">
+              Accéder au site <ArrowUpRight className="ml-2 h-4 w-4" />
+            </Link>
+          </Button>
+        )}
       </div>
     </div>
   );
