@@ -29,16 +29,12 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
       }
     };
 
-    // Update pill position if the navbar is visible.
-    // This runs when the view or sticky state changes.
     if (isSticky) {
       updatePillPosition();
     }
     
-    // Also update on resize.
     window.addEventListener('resize', updatePillPosition);
     
-    // Cleanup listener.
     return () => {
       window.removeEventListener('resize', updatePillPosition);
     };
@@ -60,8 +56,8 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
         <div
           ref={buttonsContainerRef}
           className={cn(
-            'relative flex items-center justify-center overflow-hidden transition-[width] duration-500 ease-in-out',
-            isSticky ? 'w-[212px]' : 'w-0'
+            'relative flex items-center justify-center overflow-hidden transition-[max-width] duration-500 ease-in-out',
+            isSticky ? 'max-w-[212px]' : 'max-w-0'
           )}
         >
           <div
