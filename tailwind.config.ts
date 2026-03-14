@@ -88,10 +88,20 @@ export default {
             height: '0',
           },
         },
-        'content-switch': {
+        'content-switch-left': {
           '0%': {
             opacity: '0',
             transform: 'translateX(-20px)',
+          },
+          '100%': {
+            opacity: '1',
+            transform: 'translateX(0)',
+          },
+        },
+        'content-switch-right': {
+          '0%': {
+            opacity: '0',
+            transform: 'translateX(20px)',
           },
           '100%': {
             opacity: '1',
@@ -102,7 +112,10 @@ export default {
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'content-switch': 'content-switch 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        'content-switch-left':
+          'content-switch-left 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        'content-switch-right':
+          'content-switch-right 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
       },
     },
   },
