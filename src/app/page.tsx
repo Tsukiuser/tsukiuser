@@ -6,7 +6,7 @@ import { AnimatedProfilePic } from '@/components/animated-profile-pic';
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
 import { ProjectDetails } from '@/components/project-details';
-import { ArrowDown, Github, Atom } from 'lucide-react';
+import { ArrowDown, Github, Atom, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VercelIcon, NextJsIcon, FirebaseIcon, FigmaIcon, AdobeIcon } from '@/components/tech-icons';
 import {
@@ -22,15 +22,20 @@ type ActiveView = 'projets' | 'reseaux';
 export default function Home() {
   const [isSticky, setIsSticky] = useState(false);
   const navbarAnchorRef = useRef<HTMLDivElement>(null);
+  const projectsTitleRef = useRef<HTMLHeadingElement>(null);
   const [activeView, setActiveView] = useState<ActiveView>('projets');
 
   useEffect(() => {
-    const navbarPlaceholder = navbarAnchorRef.current;
-
     const handleScroll = () => {
-      if (navbarPlaceholder) {
-        const stickyThreshold = navbarPlaceholder.offsetTop - 24; 
+      const projectsTitle = projectsTitleRef.current;
+      const navbarPlaceholder = navbarAnchorRef.current;
 
+      if (projectsTitle) {
+        const stickyThreshold = projectsTitle.offsetTop - window.innerHeight / 2;
+        setIsSticky(window.scrollY > stickyThreshold);
+      } else if (navbarPlaceholder) {
+        // Fallback logic if the projects title ref is not available yet
+        const stickyThreshold = navbarPlaceholder.offsetTop - 24; // 24px is from `top-6`
         setIsSticky(window.scrollY > stickyThreshold);
       }
     };
@@ -140,7 +145,7 @@ export default function Home() {
 
             {activeView === 'projets' && (
               <>
-                <h2 className="text-4xl font-bold mb-12 md:mb-16 text-center">Mes Projets</h2>
+                <h2 ref={projectsTitleRef} className="text-4xl font-bold mb-12 md:mb-16 text-center">Mes Projets</h2>
                 <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
                   <div className="flex justify-center">
                     <ProjectCard
@@ -206,62 +211,32 @@ export default function Home() {
 
             {activeView === 'reseaux' && (
               <>
-                <h2 className="text-4xl font-bold mb-16 md:mb-20 text-center">Autres bouffeurs de claviers</h2>
+                <h2 className="text-4xl font-bold mb-16 md:mb-20 text-center">Mes Réseaux</h2>
 
                 <div className="mb-16 md:mb-24">
-                  <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
-                    <AnimatedProfilePic src="https://picsum.photos/seed/friend1/128/128" alt="Photo de profil de Raphleouf74" />
+                  <div className="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <AnimatedProfilePic src="https://picsum.photos/seed/instagram/128/128" alt="Photo de profil Instagram" />
                     <div className="text-center md:text-left">
-                      <h3 className="text-3xl font-bold">Raphleouf74</h3>
-                      <TooltipProvider>
+                      <h3 className="text-3xl font-bold">@tsukiuser.design.ae</h3>
+                       <TooltipProvider>
                         <div className="flex items-center justify-center md:justify-start gap-3 my-3">
                           <Tooltip>
                             <TooltipTrigger asChild>
-                              <Atom className="h-5 w-5 text-foreground" />
+                               <Instagram className="h-5 w-5 text-foreground" />
                             </TooltipTrigger>
                             <TooltipContent>
-                              <p>React</p>
+                              <p>Instagram</p>
                             </TooltipContent>
                           </Tooltip>
                         </div>
                       </TooltipProvider>
                       <Button asChild variant="link" className="text-muted-foreground p-0 h-auto mt-1">
                         <Link
-                          href="https://github.com/Raphleouf74/"
+                          href="https://instagram.com/tsukiuser.design.ae"
                           target="_blank"
                         >
                           <Github className="mr-2 h-4 w-4" />
-                          Accéder à GitHub
-                        </Link>
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="mb-16 md:mb-24">
-                  <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
-                    <AnimatedProfilePic src="/mysticsaba.jpg" alt="Photo de profil de MysticSaba" />
-                    <div className="text-center md:text-left">
-                      <h3 className="text-3xl font-bold">MysticSaba</h3>
-                      <TooltipProvider>
-                        <div className="flex items-center justify-center md:justify-start gap-3 my-3">
-                          <Tooltip>
-                            <TooltipTrigger asChild>
-                              <Atom className="h-5 w-5 text-foreground" />
-                            </TooltipTrigger>
-                            <TooltipContent>
-                              <p>React</p>
-                            </TooltipContent>
-                          </Tooltip>
-                        </div>
-                      </TooltipProvider>
-                      <Button asChild variant="link" className="text-muted-foreground p-0 h-auto mt-1">
-                        <Link
-                          href="https://github.com/MysticSaba-max"
-                          target="_blank"
-                        >
-                          <Github className="mr-2 h-4 w-4" />
-                          Accéder à GitHub
+                          Accéder à Instagram
                         </Link>
                       </Button>
                     </div>

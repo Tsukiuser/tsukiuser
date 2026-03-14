@@ -1,8 +1,8 @@
 'use client';
 
 import { useRef, useEffect, useState } from 'react';
-import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { TsukiuserLogoIcon } from '@/components/icons';
 
 type ActiveView = 'projets' | 'reseaux';
 
@@ -54,7 +54,7 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
         >
             <div className="flex items-center gap-2 bg-card p-1.5 rounded-xl shadow-lg border border-border/10">
                 <div className="p-1.5">
-                    <Image src="/logo/logotsukiuserwebsite.svg" alt="Tsukiuser logo" width={24} height={24} />
+                    <TsukiuserLogoIcon className="h-6 w-auto" />
                 </div>
                 <div ref={containerRef} className="relative flex items-center">
                     <div
