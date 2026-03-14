@@ -13,14 +13,18 @@ interface NavbarProps {
 }
 
 export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
-  const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({ left: 0, width: 0 });
+  const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({
+    left: 0,
+    width: 0,
+  });
   const projectsRef = useRef<HTMLButtonElement>(null);
   const reseauxRef = useRef<HTMLButtonElement>(null);
   const buttonsContainerRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const updatePillPosition = () => {
-      const activeRef = activeView === 'projets' ? projectsRef.current : reseauxRef.current;
+      const activeRef =
+        activeView === 'projets' ? projectsRef.current : reseauxRef.current;
       if (activeRef && buttonsContainerRef.current) {
         setPillStyle({
           left: activeRef.offsetLeft,
@@ -29,16 +33,14 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
       }
     };
 
-    if (isSticky) {
-      updatePillPosition();
-    }
-    
+    updatePillPosition();
+
     window.addEventListener('resize', updatePillPosition);
-    
+
     return () => {
       window.removeEventListener('resize', updatePillPosition);
     };
-  }, [activeView, isSticky]);
+  }, [activeView]);
 
   return (
     <div
@@ -51,7 +53,7 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
     >
       <div className="flex items-center gap-2 bg-card/80 backdrop-blur-sm p-1.5 rounded-xl shadow-lg border border-border/10">
         <div className="h-8 w-8 flex items-center justify-center">
-            <TsukiuserLogoIcon className="h-6 w-auto text-foreground" />
+          <TsukiuserLogoIcon className="h-6 w-auto text-foreground" />
         </div>
         <div
           ref={buttonsContainerRef}
@@ -62,7 +64,11 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
         >
           <div
             className="absolute h-full top-0 bg-primary rounded-md shadow-sm transition-all duration-300 ease-in-out"
-            style={{ ...pillStyle }}
+            style={{
+              ...pillStyle,
+              opacity: isSticky ? 1 : 0,
+              transitionProperty: 'left, width, opacity',
+            }}
           />
           <button
             ref={projectsRef}
