@@ -18,9 +18,6 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
   const reseauxRef = useRef<HTMLButtonElement>(null);
   const buttonsContainerRef = useRef<HTMLDivElement>(null);
 
-  // useLayoutEffect runs synchronously after DOM mutations but before the browser paints.
-  // This is crucial for measuring DOM elements (like a button's position) immediately after they are rendered
-  // to prevent animation glitches, like the pill sliding from an incorrect initial position.
   useLayoutEffect(() => {
     const updatePillPosition = () => {
       const activeRef = activeView === 'projets' ? projectsRef.current : reseauxRef.current;
@@ -52,10 +49,8 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
           : 'opacity-0 -translate-y-10 pointer-events-none'
       )}
     >
-      <div className="flex items-center bg-card/80 backdrop-blur-sm p-1.5 rounded-xl shadow-lg border border-border/10">
-        <div className="p-1.5">
-           <TsukiuserLogoIcon className="h-6 w-auto text-foreground" />
-        </div>
+      <div className="flex items-center gap-2 bg-card/80 backdrop-blur-sm p-2 rounded-xl shadow-lg border border-border/10">
+        <TsukiuserLogoIcon className="h-6 w-auto text-foreground" />
         <div
           ref={buttonsContainerRef}
           className={cn(
