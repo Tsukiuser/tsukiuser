@@ -20,7 +20,6 @@ import { Navbar } from '@/components/navbar';
 
 export default function Home() {
   const [isSticky, setIsSticky] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
   const navbarAnchorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -28,12 +27,10 @@ export default function Home() {
 
     const handleScroll = () => {
       if (navbarPlaceholder) {
-        const showThreshold = window.innerHeight * 0.8;
         // The navbar should stick when the top of its placeholder is about to reach the top of the viewport.
         // We subtract the 'top-6' value (1.5rem ≈ 24px) so it sticks at the correct final position.
         const stickyThreshold = navbarPlaceholder.offsetTop - 24; 
 
-        setIsVisible(window.scrollY > showThreshold);
         setIsSticky(window.scrollY > stickyThreshold);
       }
     };
@@ -69,7 +66,7 @@ export default function Home() {
             
             {/* This div is the placeholder for the navbar. It's used to calculate when the navbar should become sticky and to prevent content jump. */}
             <div ref={navbarAnchorRef} className="h-24 flex items-start justify-center">
-                <Navbar isSticky={isSticky} isVisible={isVisible} />
+                <Navbar isSticky={isSticky} />
             </div>
 
             <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
