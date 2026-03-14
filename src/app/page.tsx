@@ -2,11 +2,12 @@
 'use client';
 
 import Link from 'next/link';
+import { useRef, useState, useEffect } from 'react';
 import { AnimatedProfilePic } from '@/components/animated-profile-pic';
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
 import { ProjectDetails } from '@/components/project-details';
-import { ArrowDown, Github, Atom } from 'lucide-react';
+import { ArrowDown, Github, Atom, Peace } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { VercelIcon, NextJsIcon, FirebaseIcon, FigmaIcon, AdobeIcon } from '@/components/tech-icons';
 import {
@@ -15,8 +16,37 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
+import { Navbar } from '@/components/navbar';
 
 export default function Home() {
+  const [isSticky, setIsSticky] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const navbarAnchorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const navbarPlaceholder = navbarAnchorRef.current;
+
+    const handleScroll = () => {
+      if (navbarPlaceholder) {
+        const showThreshold = window.innerHeight * 0.8;
+        // The navbar should stick when the top of its placeholder is about to reach the top of the viewport.
+        // We subtract the 'top-6' value (1.5rem ≈ 24px) so it sticks at the correct final position.
+        const stickyThreshold = navbarPlaceholder.offsetTop - 24; 
+
+        setIsVisible(window.scrollY > showThreshold);
+        setIsSticky(window.scrollY > stickyThreshold);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Call on mount to set initial state correctly
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
+
+
   return (
     <div>
       <InteractiveCanvas />
@@ -36,6 +66,12 @@ export default function Home() {
         </div>
         <div id="content" className="min-h-screen bg-background relative p-4 md:p-16">
           <div className="max-w-6xl mx-auto">
+            
+            {/* This div is the placeholder for the navbar. It's used to calculate when the navbar should become sticky and to prevent content jump. */}
+            <div ref={navbarAnchorRef} className="h-24 flex items-start justify-center">
+                <Navbar isSticky={isSticky} isVisible={isVisible} />
+            </div>
+
             <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-16 md:mb-24">
               <AnimatedProfilePic src="/pp.png" alt="Photo de profil de Tsukiuser" />
               <div className="text-center md:text-left">
