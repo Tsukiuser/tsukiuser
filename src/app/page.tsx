@@ -140,7 +140,7 @@ export default function Home() {
 
             <div className="my-16 md:my-24 h-px w-full bg-border"></div>
 
-            <div key={activeView} className="animate-fade-in-up">
+            <div key={activeView} className="animate-content-switch">
               {activeView === 'projets' && (
                 <>
                   <h2 ref={projectsTitleRef} className="text-4xl font-bold mb-12 md:mb-16 text-center">Mes Projets</h2>
