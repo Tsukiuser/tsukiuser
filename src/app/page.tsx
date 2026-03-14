@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useRef, useState, useEffect } from 'react';
+import Image from 'next/image';
 import { AnimatedProfilePic } from '@/components/animated-profile-pic';
 import { InteractiveCanvas } from '@/components/canvas/interactive-canvas';
 import { ProjectCard } from '@/components/project-card';
@@ -49,7 +50,7 @@ export default function Home() {
     <div>
       <InteractiveCanvas />
       <div className="relative z-10">
-        <div className="h-screen flex flex-col items-center justify-center text-center">
+        <div className="h-screen flex flex-col items-center justify-center text-center snap-start">
           <section className="px-4">
             <h1 className="text-5xl font-bold font-headline mb-4">
               Victor Martinez
@@ -62,7 +63,7 @@ export default function Home() {
             <ArrowDown className="h-8 w-8 text-muted-foreground" />
           </div>
         </div>
-        <div id="content" className="min-h-screen bg-background relative p-4 md:p-16">
+        <div id="content" className="min-h-screen bg-background relative p-4 md:p-16 snap-start">
           <div className="max-w-6xl mx-auto">
             
             <div ref={navbarAnchorRef} className="h-24 flex items-start justify-center">
@@ -212,7 +213,7 @@ export default function Home() {
 
                 <div className="mb-16 md:mb-24">
                   <div className="flex flex-col md:flex-row items-center justify-center gap-8">
-                    <AnimatedProfilePic src="https://picsum.photos/seed/instagram/128/128" alt="Photo de profil Instagram" />
+                     <AnimatedProfilePic src="https://picsum.photos/seed/instagram/128/128" alt="Photo de profil Instagram" />
                     <div className="text-center md:text-left">
                       <h3 className="text-3xl font-bold">@tsukiuser.design.ae</h3>
                        <p className="text-muted-foreground my-3">
