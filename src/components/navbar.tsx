@@ -34,6 +34,7 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
         
         window.addEventListener('resize', updatePillPosition);
 
+        // A small timeout to ensure refs are set and calculated correctly after initial render
         const timeoutId = setTimeout(updatePillPosition, 50);
 
         return () => {
@@ -53,7 +54,7 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
         >
             <div className="flex items-center gap-2 bg-card p-1.5 rounded-xl shadow-lg border border-border/10">
                 <div className="p-1.5">
-                    <Image src="/logotsukiuserwebsite.svg" alt="Tsukiuser logo" width={24} height={24} />
+                    <Image src="/logo/logotsukiuserwebsite.svg" alt="Tsukiuser logo" width={24} height={24} />
                 </div>
                 <div ref={containerRef} className="relative flex items-center">
                     <div
