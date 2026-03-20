@@ -37,10 +37,16 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
 
     window.addEventListener('resize', updatePillPosition);
 
+    const observer = new ResizeObserver(updatePillPosition);
+    if (buttonsContainerRef.current) {
+      observer.observe(buttonsContainerRef.current);
+    }
+
     return () => {
       window.removeEventListener('resize', updatePillPosition);
+      observer.disconnect();
     };
-  }, [activeView]);
+  }, [activeView, isSticky]);
 
   return (
     <div
