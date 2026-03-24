@@ -8,9 +8,10 @@ interface ProjectCardProps {
   title: string;
   image1: string;
   image2: string;
+  isSquare?: boolean;
 }
 
-export function ProjectCard({ title, image1, image2 }: ProjectCardProps) {
+export function ProjectCard({ title, image1, image2, isSquare = false }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [transform, setTransform] = useState('');
@@ -49,7 +50,10 @@ export function ProjectCard({ title, image1, image2 }: ProjectCardProps) {
   return (
     <div
       ref={cardRef}
-      className="w-full max-w-[500px] aspect-[5/3] rounded-lg transition-transform duration-300 ease-out"
+      className={cn(
+        "w-full transition-transform duration-300 ease-out flex mx-auto",
+        isSquare ? "max-w-[260px] aspect-square rounded-2xl" : "max-w-[500px] aspect-[5/3] rounded-lg"
+      )}
       style={{ transformStyle: 'preserve-3d', transform: transform }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleInteractionEnd}
@@ -59,7 +63,7 @@ export function ProjectCard({ title, image1, image2 }: ProjectCardProps) {
       onTouchStart={() => setIsHovered(true)}
       onTouchEnd={handleInteractionEnd}
     >
-      <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xl">
+      <div className={cn("relative w-full h-full overflow-hidden shadow-2xl", isSquare ? "rounded-2xl" : "rounded-xl")}>
         <Image
           src={image1}
           alt={`${title} - image 1`}

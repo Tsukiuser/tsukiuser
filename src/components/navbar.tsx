@@ -4,27 +4,32 @@ import { useRef, useLayoutEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { TsukiuserLogoIcon } from '@/components/icons';
 
-type ActiveView = 'projets' | 'reseaux';
+export type TabItem = { id: string; label: string };
+
+const defaultTabs: TabItem[] = [
+  { id: 'projets', label: 'Projets' },
+  { id: 'reseaux', label: 'Réseaux' },
+];
 
 interface NavbarProps {
   isSticky: boolean;
-  activeView: ActiveView;
-  setActiveView: (view: ActiveView) => void;
+  activeView: string;
+  setActiveView: (view: string) => void;
+  tabs?: TabItem[];
 }
 
-export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
+export function Navbar({ isSticky, activeView, setActiveView, tabs = defaultTabs }: NavbarProps) {
   const [pillStyle, setPillStyle] = useState<{ left: number; width: number }>({
     left: 0,
     width: 0,
   });
-  const projectsRef = useRef<HTMLButtonElement>(null);
-  const reseauxRef = useRef<HTMLButtonElement>(null);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const buttonsContainerRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
     const updatePillPosition = () => {
-      const activeRef =
-        activeView === 'projets' ? projectsRef.current : reseauxRef.current;
+      const activeIndex = tabs.findIndex((t) => t.id === activeView);
+      const activeRef = activeIndex !== -1 ? tabRefs.current[activeIndex] : null;
       if (activeRef && buttonsContainerRef.current) {
         setPillStyle({
           left: activeRef.offsetLeft,
@@ -65,7 +70,7 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
           ref={buttonsContainerRef}
           className={cn(
             'relative flex items-center justify-center overflow-hidden transition-[max-width] duration-500 ease-in-out',
-            isSticky ? 'max-w-[212px]' : 'max-w-0'
+            isSticky ? 'max-w-[350px]' : 'max-w-0'
           )}
         >
           <div
@@ -76,30 +81,21 @@ export function Navbar({ isSticky, activeView, setActiveView }: NavbarProps) {
               transitionProperty: 'left, width, opacity',
             }}
           />
-          <button
-            ref={projectsRef}
-            onClick={() => setActiveView('projets')}
-            className={cn(
-              'relative z-10 px-5 h-8 flex items-center rounded-md text-sm font-medium transition-colors whitespace-nowrap',
-              activeView === 'projets'
-                ? 'text-primary-foreground'
-                : 'text-muted-foreground hover:text-foreground'
-            )}
-          >
-            Projets
-          </button>
-          <button
-            ref={reseauxRef}
-            onClick={() => setActiveView('reseaux')}
-            className={cn(
-              'relative z-10 px-5 h-8 flex items-center rounded-md text-sm font-medium transition-colors whitespace-nowrap',
-              activeView === 'reseaux'
-                ? 'text-primary-foreground'
-                : 'text-muted-foreground hover:text-foreground'
-            )}
-          >
-            Réseaux
-          </button>
+          {tabs.map((tab, index) => (
+            <button
+              key={tab.id}
+              ref={(el) => { tabRefs.current[index] = el; }}
+              onClick={() => setActiveView(tab.id)}
+              className={cn(
+                'relative z-10 px-5 h-8 flex items-center rounded-md text-sm font-medium transition-colors whitespace-nowrap',
+                activeView === tab.id
+                  ? 'text-primary-foreground'
+                  : 'text-muted-foreground hover:text-foreground'
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
       </div>
     </div>

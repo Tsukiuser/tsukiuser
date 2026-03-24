@@ -3,7 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
-export function InteractiveCanvas() {
+interface InteractiveCanvasProps {
+  color?: number | string;
+}
+
+export function InteractiveCanvas({ color = 0x89b4c0 }: InteractiveCanvasProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const mouseRef = useRef({ x: 0, y: 0 });
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -41,7 +45,7 @@ export function InteractiveCanvas() {
     );
 
     const particlesMaterial = new THREE.PointsMaterial({
-      color: 0x89b4c0,
+      color: color,
       size: 0.02,
       blending: THREE.AdditiveBlending,
       transparent: true,
