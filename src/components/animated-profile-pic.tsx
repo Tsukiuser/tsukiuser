@@ -1,17 +1,24 @@
-
 'use client';
 
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 
 interface AnimatedProfilePicProps {
-  src: string;
+  src?: string;
   alt: string;
+  fallbackColor?: string;
 }
 
-export function AnimatedProfilePic({ src, alt }: AnimatedProfilePicProps) {
+export function AnimatedProfilePic({
+  src,
+  alt,
+  fallbackColor = '#3b82f6',
+}: AnimatedProfilePicProps) {
   const profilePicRef = useRef<HTMLDivElement>(null);
   const [profilePicTransform, setProfilePicTransform] = useState('');
+  const [imgError, setImgError] = useState(false);
+
+  const showImage = Boolean(src) && !imgError;
 
   const handleProfilePicMove = (clientX: number, clientY: number) => {
     if (!profilePicRef.current) return;
@@ -43,13 +50,22 @@ export function AnimatedProfilePic({ src, alt }: AnimatedProfilePicProps) {
       onTouchMove={(e) => e.touches.length > 0 && handleProfilePicMove(e.touches[0].clientX, e.touches[0].clientY)}
       onTouchEnd={handleProfilePicEnd}
     >
-      <Image
-        src={src}
-        alt={alt}
-        width={128}
-        height={128}
-        className="rounded-full w-full h-full object-cover shadow-2xl"
-      />
+      {showImage ? (
+        <Image
+          src={src!}
+          alt={alt}
+          width={128}
+          height={128}
+          onError={() => setImgError(true)}
+          className="rounded-full w-full h-full object-cover shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+        />
+      ) : (
+        <div
+          aria-label={alt}
+          style={{ backgroundColor: fallbackColor }}
+          className="rounded-full w-full h-full shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+        />
+      )}
     </div>
   );
 }

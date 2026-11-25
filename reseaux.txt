@@ -1,0 +1,20 @@
+# Liste des réseaux du portfolio
+# Séparez chaque réseau par une ligne contenant uniquement "---"
+# Les lignes commençant par "#" sont des commentaires ignorés.
+#
+# Champs disponibles :
+#   nom         : Nom ou handle du compte (ex: @tsukiuser.design.ae)
+#   description : Courte description du compte
+#   image       : Chemin ou URL de l'image de profil
+#   lien        : URL du profil (si absent, le bouton d'accès est grisé)
+#   icone       : Nom de l'icône (instagram, github, twitter, linkedin, youtube, globe)
+#   bouton      : Texte du bouton (optionnel, ex: Accéder à Instagram)
+#   fond        : Chemin ou URL de l'image de fond floutée (optionnel)
+
+nom: @tsukiuser.design.ae
+description: Mon compte design et motion design sur Instagram.
+image: /logo.png
+lien: https://instagram.com/tsukiuser.design.ae
+icone: instagram
+bouton: Accéder à Instagram
+fond: /fond_insta.png
