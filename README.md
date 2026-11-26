@@ -1,18 +1,18 @@
-[![Presentation Profile](https://tsukiuser.vercel.app)](/profile.png)
+[![Presentation Profile](https://tsukiuser.vercel.app)](/public/profile.png)
 
 <h1 align="center">Skills Presentation</h1>
 
-![Gif to present Skills](/skills.gif)
+![Gif to present Skills](/public/skills.gif)
 
 <h1 align="center">About me</h1>
 
-![About window](/about.png)
+![About window](/public/about.png)
 
 <h1 align="center">My apps</h1>
 
-![Used apps presentation](/apps.gif)
+![Used apps presentation](/public/apps.gif)
 
 <h1 align="center">Projects</h1>
 
-[![Web page](tsukiuser.vercel.app/)](/visit.png)
+[![Web page](tsukiuser.vercel.app/)](/public/visit.png)
 
