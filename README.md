@@ -1,4 +1,4 @@
-[![Presentation Profile](https://tsukiuser.vercel.app)](./public/profile.png)
+[![Presentation Profile](./public/profile.png)](https://tsukiuser.vercel.app)
 
 <h1 align="center">Skills Presentation</h1>
 
@@ -14,5 +14,5 @@
 
 <h1 align="center">Projects</h1>
 
-[![Web page](tsukiuser.vercel.app/)](./public/visit.png)
+[![Web page](./public/visit.png)](https://tsukiuser.vercel.app/)
 
