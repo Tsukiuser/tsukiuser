@@ -9,7 +9,7 @@ export interface ProjectItem {
   image1?: string;
   image2?: string;
   liveUrl?: string;
-  isStopped: boolean;
+  buttonLabel?: string;
   background?: string;
 }
 
@@ -104,7 +104,7 @@ export function getProjects(): ProjectItem[] {
     image1: nonEmpty(entry.image1),
     image2: nonEmpty(entry.image2),
     liveUrl: nonEmpty(entry.lien ?? entry.url ?? entry.liveurl),
-    isStopped: isTruthy(entry.arrete ?? entry.stopped),
+    buttonLabel: nonEmpty(entry.bouton ?? entry.button),
     background: nonEmpty(entry.fond ?? entry.background ?? entry.bg),
   }));
 }

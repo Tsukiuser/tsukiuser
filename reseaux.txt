@@ -7,7 +7,7 @@
 #   description : Courte description du compte
 #   image       : Chemin ou URL de l'image de profil
 #   lien        : URL du profil (si absent, le bouton d'accès est grisé)
-#   icone       : Nom de l'icône (instagram, github, twitter, linkedin, youtube, globe)
+#   icone       : Nom d'icône (instagram, github, twitter, linkedin, youtube, globe), "none" pour masquer, ou chemin/URL d'image (ex: /mon-icone.svg)
 #   bouton      : Texte du bouton (optionnel, ex: Accéder à Instagram)
 #   fond        : Chemin ou URL de l'image de fond floutée (optionnel)
 

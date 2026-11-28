@@ -11,7 +11,7 @@ interface ProjectDetailsProps {
   description?: string;
   technologies?: string[];
   liveUrl?: string;
-  isStopped?: boolean;
+  buttonLabel?: string;
 }
 
 export function ProjectDetails({
@@ -20,9 +20,10 @@ export function ProjectDetails({
   description,
   technologies = [],
   liveUrl,
-  isStopped,
+  buttonLabel,
 }: ProjectDetailsProps) {
   const hasBadges = tags.length > 0 || technologies.length > 0;
+  const label = buttonLabel || 'Accéder au site';
 
   return (
     <div className="flex flex-col items-start">
@@ -51,18 +52,15 @@ export function ProjectDetails({
         </p>
       )}
       <div className="flex gap-4">
-        {isStopped ? (
+        {!liveUrl ? (
           <Button variant="secondary" disabled className="shadow-xl shadow-black/60">
-            Arrêt du projet
-          </Button>
-        ) : !liveUrl ? (
-          <Button variant="secondary" disabled className="shadow-xl shadow-black/60">
-            Accéder au site <ArrowUpRight className="ml-2 h-4 w-4" />
+            {label}
+            {!buttonLabel && <ArrowUpRight className="ml-2 h-4 w-4" />}
           </Button>
         ) : (
           <Button asChild className="shadow-xl shadow-black/60">
             <Link href={liveUrl} target="_blank">
-              Accéder au site <ArrowUpRight className="ml-2 h-4 w-4" />
+              {label} <ArrowUpRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         )}

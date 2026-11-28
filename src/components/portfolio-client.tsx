@@ -31,7 +31,30 @@ const NETWORK_FALLBACK_COLORS = [
 ];
 
 function renderNetworkIcon(iconName?: string) {
-  switch (iconName?.toLowerCase()) {
+  if (!iconName) {
+    return <Globe className="mr-2 h-4 w-4" />;
+  }
+
+  const normalized = iconName.trim().toLowerCase();
+  if (normalized === 'none' || normalized === 'aucune') {
+    return null;
+  }
+
+  if (
+    iconName.startsWith('/') ||
+    iconName.startsWith('http://') ||
+    iconName.startsWith('https://')
+  ) {
+    return (
+      <img
+        src={iconName}
+        alt=""
+        className="mr-2 h-4 w-4 object-contain shrink-0"
+      />
+    );
+  }
+
+  switch (normalized) {
     case 'instagram':
       return <Instagram className="mr-2 h-4 w-4" />;
     case 'github':
@@ -210,7 +233,7 @@ export function PortfolioClient({ projects, networks }: PortfolioClientProps) {
                           description={project.description}
                           technologies={project.technologies}
                           liveUrl={project.liveUrl}
-                          isStopped={project.isStopped}
+                          buttonLabel={project.buttonLabel}
                         />
                       </div>
                     </div>
@@ -221,10 +244,16 @@ export function PortfolioClient({ projects, networks }: PortfolioClientProps) {
 
           {activeView === 'reseaux' &&
             networks.map((network, index) => {
+              const isNamedIcon =
+                network.icon &&
+                !network.icon.startsWith('/') &&
+                !network.icon.startsWith('http://') &&
+                !network.icon.startsWith('https://') &&
+                !['none', 'aucune'].includes(network.icon.toLowerCase());
               const buttonText =
                 network.buttonLabel ||
-                (network.icon
-                  ? `Accéder à ${network.icon.charAt(0).toUpperCase() + network.icon.slice(1)}`
+                (isNamedIcon
+                  ? `Accéder à ${network.icon!.charAt(0).toUpperCase() + network.icon!.slice(1)}`
                   : 'Accéder au réseau');
               return (
                 <section
